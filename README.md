@@ -1,78 +1,62 @@
-🍥 Portfólio Ninja – Hudson Coelho
-Desenvolvedor Fullstack com um toque de Chakra
+# 🍥 Portfólio Ninja – Hudson Coelho
+
+**Desenvolvedor Fullstack com um toque de Chakra**
 
 Olá! 👋 Bem-vindo ao meu portfólio pessoal. Este projeto é uma vitrine interativa e temática do universo de Naruto, onde cada seção representa uma habilidade ou uma missão concluída no mundo do desenvolvimento web.
 
-✨ Experimente o projeto ao vivo: portfolio-pi-flax-69.vercel.app
+✨ **Experimente o projeto ao vivo:** [portfolio-pi-flax-69.vercel.app](https://portfolio-pi-flax-69.vercel.app)
 
-https://Portfolio/img/perfil.jpg
-(Exemplo de visual do card principal do portfólio)
+![Foto de perfil do Portfólio](Portfolio/img/perfil.jpg)
+*(Exemplo de visual do card principal do portfólio)*
 
-📖 Sobre o Projeto
+## 📖 Sobre o Projeto
+
 Este site é mais do que um currículo comum. Ele foi desenvolvido para ser uma experiência imersiva, mostrando minhas habilidades de front-end e back-end de uma forma criativa e única.
 
-💡 Funcionalidades que você vai encontrar:
+### 💡 Funcionalidades que você vai encontrar:
 
-📜 Databook Card: Um cartão de informações ninja com meus dados profissionais e um gráfico de "poderes" (habilidades).
+- 🧭 **Navbar Ninja Fixa:** Menu superior com efeito *glassmorphism* e rolagem suave para navegar rapidamente entre as seções.
+- 📜 **Databook Card:** Um cartão de informações ninja com meus dados profissionais, links sociais e um gráfico pentagonal de habilidades em SVG.
+- 🗡️ **Arsenal de Jutsus Interativo:** Tecnologias organizadas e filtráveis por elementos de chakra (Raio, Fogo, Vento, Terra e Água).
+- 🏆 **Pontuação Ninja:** Sistema de progressão de patente (de *Genin* até *Hokage*) baseado nas missões concluídas.
+- ⚙️ **Missões Ninja (Projetos Reais):** Filtro de projetos por status e rank (incluindo **MiauCare IA** em Rank S e **Estilo Único ERP/PDV**), com links diretos para Deploy e GitHub.
+- 🤔 **Exame de Afinidade de Clã (Quiz em 3 Etapas):** Quiz interativo com barra de progresso que avalia seu estilo de desenvolvimento e revela seu Clã Ninja e Jutsu Assinatura.
+- ⏱️ **Centro de Treinamento & Contato Shinobi:** Cronômetro de foco em Modo Sábio, comandos de chakra, dicas de código limpo e envio rápido de mensagem para o WhatsApp.
+- 🍥 **Invocação de Ninjas (*Kuchiyose no Jutsu*):** Integração com a `dattebayo-api` (com cache inteligente e animação de selo/fumaça) que invoca personagens lendários de Naruto.
+- 👁️ **Sharingan Interativo (com botão ON/OFF):** Olhos Sharingan fixos que seguem o movimento do mouse com alta performance, podendo ser alternados a qualquer momento.
+- 🎵 **Modo Imersivo:** Controle flutuante para tocar ou pausar a música tema de fundo.
+- 📱 **Design Responsivo:** Totalmente adaptado para desktops, tablets e smartphones.
 
-🗡️ Arsenal de Jutsus: Uma lista de minhas principais tecnologias, representadas por elementos de chakra (Raio, Fogo, Vento, etc.).
+## 🛠️ Tecnologias Utilizadas
 
-🏆 Pontuação Ninja: Um sistema de progressão baseado nas "missões" (projetos) que já completei.
-
-⚙️ Missões Ninja: Filtro de projetos por status e rank, detalhando tecnologias e conhecimentos aplicados em cada um.
-
-🤔 Quiz de Clã: Um quiz interativo que revela seu "clã ninja" de desenvolvimento, conectando seu estilo a clãs famosos como Uchiha (Front-end) ou Senju (Back-end).
-
-🍥 Invocação de Ninjas: Uma integração com a API dattebayo-api que invoca um personagem famoso de Naruto aleatoriamente a cada clique.
-
-👁️ Sharingan Interativo: Um efeito visual com os olhos Sharingan que seguem o movimento do mouse.
-
-🎵 Modo Imersivo: Um botão para tocar ou pausar a música tema de fundo, aumentando a atmosfera ninja.
-
-📱 Design Responsivo: Totalmente adaptado para funcionar bem em desktops, tablets e smartphones.
-
-🛠️ Tecnologias Utilizadas
 Este projeto foi construído com um arsenal de ferramentas modernas e fundamentais para o desenvolvimento web:
 
-Front-end:
+- **Front-end:** HTML5, CSS3 (Flexbox, Grid, Animações), JavaScript (Vanilla)
+- **APIs e Integrações:** REST API (Dattebayo API)
+- **Versionamento e Deploy:** Git, GitHub e Vercel
 
-HTML5
+## 🚀 Como Executar o Projeto Localmente
 
-CSS3 (Flexbox, Grid, Animações)
-
-JavaScript (Vanilla)
-
-APIs e Integrações:
-
-REST API (Dattebayo API)
-
-Versionamento e Deploy:
-
-Git e GitHub
-
-Vercel
-
-🚀 Como Executar o Projeto Localmente
 Quer ver o código rodando na sua máquina? É bem simples:
 
-Clone o repositório:
-
-bash
+1. Clone o repositório:
+```bash
 git clone https://github.com/HudsonCoelho/portfolio.git
-Acesse a pasta do projeto:
+```
 
-bash
+2. Acesse a pasta do projeto:
+```bash
 cd portfolio/Portfolio
-Abra o arquivo index.html no seu navegador.
+```
 
-Você pode fazer isso clicando duas vezes no arquivo ou usando uma extensão como o "Live Server" do VS Code para uma experiência melhor.
+3. Abra o arquivo `index.html` no seu navegador (ou use a extensão **Live Server** do VS Code).
 
-Pronto! O site estará funcionando localmente.
+## 🌐 Deploy
 
-🌐 Deploy
 O deploy deste projeto foi feito na plataforma Vercel, que oferece uma integração simples e contínua com o GitHub.
 
-Link para a aplicação em produção: https://portfolio-pi-flax-69.vercel.app
+- **Link para a aplicação em produção:** https://portfolio-pi-flax-69.vercel.app
 
-📄 Licença
-Este projeto está sob a licença MIT. Consulte o arquivo LICENSE para mais informações.
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.

@@ -3,17 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfólio criativo de Hudson Coelho - Desenvolvedor Fullstack com estilo Naruto." />
+    <meta property="og:title" content="Hudson Coelho | Portfólio Ninja" />
+    <meta property="og:description" content="Portfólio criativo e interativo com foco em desenvolvimento fullstack e estilo Naruto." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-pi-flax-69.vercel.app/" />
+    <meta property="og:image" content="https://portfolio-pi-flax-69.vercel.app/img/perfil.jpg" />
+    <meta name="theme-color" content="#04060b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
     <title>Hudson Coelho | Portfólio Ninja - Desenvolvedor Fullstack</title>
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
-
     <link rel="stylesheet" href="styles/styles.css" />
   </head>
 
   <body>
-    <h1 class="main-dashboard-title">
-      📝 Registro de Inteligência Shinobi: Hudson Coelho
-    </h1>
-    <div class="dashboard-container">
+    <nav class="ninja-navbar" aria-label="Menu principal">
+      <a href="#databook" class="navbar-brand">🍥 Hudson Coelho</a>
+      <div class="navbar-links">
+        <a href="#databook">📜 Databook</a>
+        <a href="#pontuacao-ninja">🏆 Nível</a>
+        <a href="#skills">⚡ Jutsus</a>
+        <a href="#projetos">🎯 Missões</a>
+        <a href="#quiz">🤔 Quiz</a>
+        <a href="#interacao">⏱️ Treino &amp; Contato</a>
+        <a href="#invocacao">🍥 Invocação</a>
+      </div>
+    </nav>
+
+    <main>
+      <h1 class="main-dashboard-title">
+        📝 Registro de Inteligência Shinobi: Hudson Coelho
+      </h1>
+    <div id="databook" class="dashboard-container">
       <header class="databook-frame-container">
         <div class="databook-card">
           <!-- Cabeçalho do Card (Logo e Título) -->
@@ -83,7 +106,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="team-member-card"
-                  title="Ver GitHub (Sakura)"
+                  title="Ver GitHub"
                 >
                   <span>GitHub</span>
                 </a>
@@ -111,7 +134,7 @@
             <!-- Coluna Direita: Foto de Perfil e Placa de Nome -->
             <div class="databook-right-col">
               <div class="databook-photo-container">
-                <img src="img/perfil.jpg" alt="Hudson Coelho" />
+                <img src="img/perfil.jpg" alt="Hudson Coelho" width="200" height="250" fetchpriority="high" />
               </div>
               <div class="databook-name-plate">
                 <span id="meuNome"></span>
@@ -123,7 +146,7 @@
           <div class="databook-footer">
             <!-- Gráfico Pentagonal de Habilidades (Radar Chart) -->
             <div class="databook-radar-container">
-              <svg viewBox="-40 -15 280 240" class="radar-svg">
+              <svg viewBox="-55 -15 310 240" class="radar-svg">
                 <!-- Grade do pentágono: Nível 4 (Externo) -->
                 <polygon
                   points="100,25 171.3,76.8 144.1,160.7 55.9,160.7 28.7,76.8"
@@ -212,8 +235,9 @@
                 <text x="100" y="16" text-anchor="middle" class="radar-label">
                   LÓGICA
                 </text>
-                <text x="178" y="75" text-anchor="start" class="radar-label">
-                  RESOLUÇÃO DE PROBLEMAS
+                <text x="178" y="70" text-anchor="start" class="radar-label">
+                  <tspan x="178" dy="0">RESOLUÇÃO DE</tspan>
+                  <tspan x="178" dy="12">PROBLEMAS</tspan>
                 </text>
                 <text x="148" y="174" text-anchor="start" class="radar-label">
                   DESIGN
@@ -222,7 +246,7 @@
                   CRIATIVIDADE
                 </text>
                 <text x="22" y="75" text-anchor="end" class="radar-label">
-                  BACKUP
+                  BACK-END
                 </text>
               </svg>
             </div>
@@ -259,14 +283,14 @@
         </div>
       </header>
 
-      <main class="bio-main-col">
+      <div class="bio-main-col">
         <section id="bioCompleto">
           <div class="bio-wrapper">
             <h2 class="bio-destaque-titulo">📜 Relatório de Missão</h2>
             <p id="textoBioCompleto"></p>
           </div>
         </section>
-      </main>
+      </div>
     </div>
 
     <section id="pontuacao-ninja">
@@ -294,14 +318,15 @@
     <section id="skills">
       <h2>⚡ Arsenal de Jutsus</h2>
       <p class="skills-subtitulo">
-        Habilidades organizadas por Elemento de Chakra
+        Habilidades organizadas por Elemento de Chakra (clique para filtrar)
       </p>
       <div class="skills-legenda">
-        <span class="legenda-item legenda-raito">⚡ Raio</span>
-        <span class="legenda-item legenda-katon">🔥 Fogo</span>
-        <span class="legenda-item legenda-fuuton">🌪️ Vento</span>
-        <span class="legenda-item legenda-doton">🌿 Terra</span>
-        <span class="legenda-item legenda-suiton">💧 Água</span>
+        <button type="button" class="legenda-item legenda-todos ativo" data-chakra="todos">🌀 Todos</button>
+        <button type="button" class="legenda-item legenda-raito" data-chakra="jutsu-raito">⚡ Raio</button>
+        <button type="button" class="legenda-item legenda-katon" data-chakra="jutsu-katon">🔥 Fogo</button>
+        <button type="button" class="legenda-item legenda-fuuton" data-chakra="jutsu-fuuton">🌪️ Vento</button>
+        <button type="button" class="legenda-item legenda-doton" data-chakra="jutsu-doton">🌿 Terra</button>
+        <button type="button" class="legenda-item legenda-suiton" data-chakra="jutsu-suiton">💧 Água</button>
       </div>
       <div id="minhasSkills"></div>
     </section>
@@ -323,39 +348,69 @@
     </section>
 
     <section id="quiz">
-      <h2>Descubra seu Clã</h2>
-      <p>Qual é seu estilo de desenvolvimento?</p>
+      <div class="quiz-header-row">
+        <h2>🤔 Exame de Afinidade: Descubra seu Clã</h2>
+        <span id="quiz-progresso-texto" class="quiz-step-badge">Pergunta 1 de 3</span>
+      </div>
+      <div class="quiz-barra-container">
+        <div id="quiz-barra-preenchida" class="quiz-barra-fill"></div>
+      </div>
+      <p id="quiz-pergunta-titulo" class="quiz-pergunta-texto">
+        1. Qual é o seu foco principal ao iniciar um novo projeto?
+      </p>
 
-      <button id="btn-visual">🎨 Criativo e Visual</button>
-      <button id="btn-logica">⚙️ Lógico e Estratégico</button>
-      <button id="btn-hyuga">👁️ Preciso e Detalhista</button>
-      <button id="btn-uzumaki">⚡ Inovador e Persistente</button>
+      <div id="quiz-opcoes" class="quiz-opcoes-grid">
+        <button id="btn-visual">🎨 Interfaces criativas, animações e design impecável</button>
+        <button id="btn-logica">⚙️ Arquitetura sólida, regras de negócio e banco de dados</button>
+        <button id="btn-hyuga">👁️ Validação rigorosa, testes e código à prova de falhas</button>
+        <button id="btn-uzumaki">⚡ Automação, IA, deploy rápido e soluções disruptivas</button>
+      </div>
 
       <div id="resultado-quiz"></div>
     </section>
     <section id="interacao">
-      <h2>Interação Ninja</h2>
-      <button id="mudaTexto">Clique aqui para mudar o texto.</button>
+      <h2>⏱️ Centro de Treinamento &amp; Contato Shinobi</h2>
+      <p class="interacao-subtitulo">
+        Teste seus reflexos ninjas, cronometre seu foco em Modo Sábio ou envie um pergaminho de contato!
+      </p>
 
-      <div class="bloco-paragrafos">
-        <p class="paragrafo">Status de Chakra</p>
-        <p class="paragrafo">Aceitar Missão</p>
-        <p class="paragrafo">Contador Cliques</p>
+      <div class="interacao-grid">
+        <div class="cronometro-box">
+          <span class="box-tag">🧘 Modo Sábio — Cronômetro de Foco</span>
+          <div class="cronometro-display" id="cronometroDisplay">00:00:00</div>
+          <div class="cronometro-botoes">
+            <button id="btnStartCrono">▶ Iniciar</button>
+            <button id="btnPauseCrono">⏸ Pausar</button>
+            <button id="btnResetCrono">↺ Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="bloco-paragrafos">
+          <span class="box-tag">⚡ Comandos Rápidos de Chakra</span>
+          <p class="paragrafo">⚡ Concentrar Status de Chakra</p>
+          <p class="paragrafo">📜 Aceitar Nova Missão</p>
+          <p class="paragrafo">🎯 Treino de Reflexo (Contador de Cliques)</p>
+          <button id="mudaTexto" class="btn-dica-ninja">💡 Revelar Sabedoria Shinobi</button>
+        </div>
       </div>
 
       <div class="caixa-input">
-        <div id="caixa">Sou uma caixa</div>
-        <input
-          type="text"
-          id="nome"
-          name="usuario"
-          placeholder="Digite seu nome aqui"
-        />
-        <button id="enviar">Enviar</button>
+        <div id="caixa">👋 Olá, visitante! Digite seu nome abaixo para registrar sua passagem pela Vila da Folha.</div>
+        <div class="input-acoes-row">
+          <input
+            type="text"
+            id="nome"
+            name="usuario"
+            placeholder="Digite seu nome ou mensagem rápida..."
+            aria-label="Digite seu nome ou mensagem"
+          />
+          <button id="enviar">📜 Saudar no Mural</button>
+          <button id="btnWhatsappContato" class="btn-whats-contato" type="button">💬 Chamar no WhatsApp</button>
+        </div>
       </div>
     </section>
 
-    <section class="secaoNaruto">
+    <section id="invocacao" class="secaoNaruto">
       <div class="topoNaruto">
         <div class="simboloFolha">🍥</div>
 
@@ -388,43 +443,53 @@
       </div>
     </section>
 
+    </main>
+
     <footer>
       <a
         href="https://github.com/hudsoncoelho"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Ver GitHub"
       >
-        <img src="img/github-mark-white.png" alt="GitHub" />
+        <img src="img/github-mark-white.png" alt="GitHub" width="42" height="42" loading="lazy" />
       </a>
 
       <a
         href="https://www.linkedin.com/in/hudson-coelho-silva"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Ver LinkedIn"
       >
-        <img src="img/LinkedIn_icon.svg" alt="LinkedIn" />
+        <img src="img/LinkedIn_icon.svg" alt="LinkedIn" width="42" height="42" loading="lazy" />
       </a>
 
       <a
         href="https://wa.me/5537999538632"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Enviar mensagem no WhatsApp"
       >
-        <img src="img/whatsapp.jpg" alt="WhatsApp" style="border-radius: 50%" />
+        <img src="img/WhatsApp.svg" alt="WhatsApp" width="42" height="42" loading="lazy" />
       </a>
     </footer>
     <div class="footer-bottom">
       <p>
-        Desenvolvido por Hudson Coelho &copy; 2026 - O meu jeito ninja de
+        Desenvolvido por Hudson Coelho &copy; <span id="anoAtualFooter">2026</span> - O meu jeito ninja de
         programar!
       </p>
     </div>
 
-    <!-- Controle de Música Ninja -->
-    <audio id="bgMusic" loop>
+    <!-- Controles Flutuantes (Sharingan e Música Ninja) -->
+    <button id="btnSharingan" class="sharingan-toggle-btn active" title="Alternar Olhos Sharingan" aria-pressed="true">
+      <span class="sharingan-icon">👁️</span>
+      <span class="sharingan-text">Sharingan: ON</span>
+    </button>
+
+    <audio id="bgMusic" loop preload="none" aria-label="Música de fundo do portfólio">
       <source src="audio/tema-pain.mp3" type="audio/mpeg" />
     </audio>
-    <button id="btnMusic" class="music-btn" title="Tocar Tema do Pain">
+    <button id="btnMusic" class="music-btn" title="Tocar Tema do Pain" aria-pressed="false">
       <span class="music-icon">🎵</span>
       <span class="music-text">Play</span>
     </button>

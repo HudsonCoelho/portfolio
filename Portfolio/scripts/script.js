@@ -3,31 +3,14 @@ const NOME = "Hudson Coelho";
 let tituloProfissional = "Analista e Desenvolvedor de Sistemas";
 
 let minhaBio =
-    "Sou um desenvolvedor web apaixonado por criar experiências digitais incríveis. Com habilidades em HTML, CSS e JavaScript, estou sempre buscando aprender e aprimorar minhas habilidades para entregar projetos de alta qualidade.";
+    "Sou um Desenvolvedor Fullstack apaixonado por criar soluções digitais completas e inteligentes. Com domínio em Python, Flask, JavaScript, Node.js, Bancos de Dados e integração de Inteligência Artificial (RAG), busco sempre unir arquitetura sólida e design focado no usuário para entregar sistemas de alto impacto.";
 
 let minhaNarrativa =
     "Comecei a programar como um jovem ninja curioso: cada desafio era uma missão que me ensinava algo novo. Hoje, uso minha disciplina em análise de sistemas e meu foco em design para construir soluções que ajudam pessoas reais, como se cada projeto fosse uma vila a proteger."
     + " Meu objetivo é transformar ideias em experiências que surpreendam e conectem, mantendo sempre a determinação de evoluir e a vontade de aprender mais a cada passo.";
 
 let dataFormaturaTexto = "Data da formatura: 31/12/2026";
-
-let anoFormatura = 2026;
-let mesFormatura = 12;
-let diaFormatura = 31;
-let segundosFormatura = 60;
-
-let anoIngresso = 2025;
-let mesIngresso = 2;
-let diaIngresso = 1;
-
-let indefinido;
-let nulo = null;
-
-let curso = {
-    nome: "Análise e Desenvolvimento de Sistemas",
-    semestre: 3,
-    disciplinaAtual: "Design focado no usuário",
-};
+const DATA_FORMATURA = new Date(2026, 11, 31, 23, 59, 59);
 
 // ───────────────── QUIZ ─────────────────
 
@@ -40,11 +23,10 @@ const botaoMudaTexto = document.getElementById("mudaTexto");
 const inputNome = document.getElementById("nome");
 const botaoEnviar = document.getElementById("enviar");
 const caixa = document.getElementById("caixa");
-
-let pontosFront = 0;
-let pontosBack = 0;
-let pontosHyuga = 0;
-let pontosUzumaki = 0;
+const btnStartCrono = document.getElementById("btnStartCrono");
+const btnPauseCrono = document.getElementById("btnPauseCrono");
+const btnResetCrono = document.getElementById("btnResetCrono");
+const cronometroDisplay = document.getElementById("cronometroDisplay");
 
 // ───────────────── SKILLS ─────────────────
 
@@ -57,13 +39,67 @@ let minhasSkills = [
     { emoji: "💾", label: "Banco de Dados", chakra: "jutsu-doton" },
     { emoji: "🌿", label: "Git", chakra: "jutsu-doton" },
     { emoji: "🎨", label: "Design focado no usuário", chakra: "jutsu-katon" },
+    { emoji: "🤖", label: "Inteligência Artificial (RAG)", chakra: "jutsu-raito" },
 ];
 
 // ───────────────── PROJETOS ─────────────────
 
 let projetos = [
     {
-        nome: "Missão de Estoque",
+        nome: "🐱 MiauCare IA",
+        rank: "Rank S",
+        status: "Concluída",
+
+        tecnologias: [
+            "Python",
+            "Flask",
+            "Google Gemini AI",
+            "SQLite (FTS5/RAG)",
+            "Docker",
+            "HTML/CSS/JavaScript",
+        ],
+
+        conhecimentosAplicados: [
+            "Inteligência Artificial (RAG)",
+            "Motor Clínico Determinístico",
+            "Segurança Web (CSRF/Rate Limiting)",
+            "Conformidade LGPD",
+        ],
+
+        descricao:
+            "Sistema inteligente de saúde e nutrição felina com Chatbot Veterinário embasado via RAG local (SQLite FTS5/BM25), prontuário digital, cartão de vacinas e gestão de exames em PDF.",
+        linkDeploy: "https://miaucareia.onrender.com",
+        linkGithub: "https://github.com/HudsonCoelho/MiauCareIA",
+    },
+
+    {
+        nome: "🛍️ Operação Loja Digital (Estilo Único ERP / PDV)",
+        rank: "Jounin",
+        status: "Concluída",
+
+        tecnologias: [
+            "Python",
+            "Flask",
+            "Waitress (WSGI)",
+            "SQLite (Online Backup)",
+            "JavaScript (SPA Offline)",
+            "HTML/CSS",
+        ],
+
+        conhecimentosAplicados: [
+            "Sistema ERP & Frente de Caixa (PDV)",
+            "Estoque por Grade (Cor/Tamanho) & Vale-Troca",
+            "Operação 100% Offline em Rede Local (Wi-Fi)",
+            "Backups Automáticos & Relatórios (Curva ABC)",
+        ],
+
+        descricao:
+            "Sistema completo de gestão comercial e frente de caixa (PDV) para a loja Estilo Único. Inclui leitor de código de barras, múltiplos pagamentos, gestão de turno/caixa, emissão de cupom, relatórios com curva ABC e rotinas de backup automático.",
+        linkGithub: "https://github.com/HudsonCoelho/loja_digital",
+    },
+
+    {
+        nome: "📦 Missão de Estoque",
         rank: "Chuunin",
         status: "Concluída",
 
@@ -75,23 +111,13 @@ let projetos = [
             "Design focado no usuário",
         ],
 
-        descricao: "Gerenciar um sistema de estoque online para a vila, garantindo suprimentos e logs seguros.",
+        descricao:
+            "Gerenciar um sistema de estoque online para a vila, garantindo suprimentos, controle de entradas/saídas e logs seguros.",
+        linkGithub: "https://github.com/HudsonCoelho/estoque-web",
     },
 
     {
-        nome: "Operação Loja Digital",
-        rank: "Jounin",
-        status: "Concluída",
-
-        tecnologias: ["Python", "Flask", "HTML/CSS/JavaScript", "SQLite"],
-
-        conhecimentosAplicados: ["Desenvolvimento Web", "Banco de Dados", "Git"],
-
-        descricao: "Construir uma loja digital ninja para vendas de equipamentos e recursos da vila.",
-    },
-
-    {
-        nome: "Patrulha de Estacionamento",
+        nome: "🚗 Patrulha de Estacionamento",
         rank: "Genin",
         status: "Concluída",
 
@@ -99,11 +125,12 @@ let projetos = [
 
         conhecimentosAplicados: ["POO", "Desenvolvimento Desktop"],
 
-        descricao: "Criar um sistema desktop para controlar locais de estacionamento e otimizar as rotas dos shinobi.",
+        descricao:
+            "Criar um sistema desktop para controlar locais de estacionamento, fluxo de veículos e otimizar as rotas dos shinobi.",
     },
 
     {
-        nome: "Operação FarmaFácil",
+        nome: "💊 Operação FarmaFácil",
         rank: "Genin",
         status: "Concluída",
 
@@ -111,12 +138,15 @@ let projetos = [
 
         conhecimentosAplicados: ["Desenvolvimento Web", "Design Responsivo", "Manipulação de DOM"],
 
-        descricao: "Desenvolver um portal farmacêutico estático completo com 9 páginas integradas (cadastro, login, estoques, telemedicina e acompanhamento de pedidos).",
+        descricao:
+            "Desenvolver um portal farmacêutico estático completo com 9 páginas integradas (cadastro, login, estoques, telemedicina e acompanhamento de pedidos).",
+        linkGithub: "https://github.com/HudsonCoelho/Farma-Facil",
     },
 ];
 
 function mostrarTexto(id, texto) {
-    document.getElementById(id).innerText = texto;
+    const el = document.getElementById(id);
+    if (el) el.innerText = texto;
 }
 
 // Pegar data atual
@@ -126,8 +156,8 @@ function pegarDataAtual() {
 
 function carregarInformacoes() {
     mostrarTexto("meuNome", NOME);
-
     mostrarTexto("tituloProfissional", tituloProfissional);
+    mostrarTexto("anoAtualFooter", pegarDataAtual().getFullYear());
 
     atualizarDatabookCard();
 }
@@ -181,7 +211,9 @@ function atualizarDatabookCard() {
     if (typeof projetos !== "undefined") {
         projetos.forEach(projeto => {
             if (projeto.status === "Concluída") {
-                if (projeto.rank === "Jounin") {
+                if (projeto.rank === "Rank S" || projeto.rank === "Kage") {
+                    sRank++;
+                } else if (projeto.rank === "Jounin") {
                     aRank++;
                 } else if (projeto.rank === "Chuunin") {
                     bRank++;
@@ -199,291 +231,388 @@ function atualizarDatabookCard() {
     mostrarTexto("m-d-count", dRank);
 }
 
-function mostrarTipos() {
-    console.log(typeof nulo);
-    console.log(typeof indefinido);
-    console.log(typeof anoFormatura);
-    console.log(typeof minhaBio);
-    console.log(typeof tituloProfissional);
-    console.log(typeof NOME);
-    console.log(typeof curso);
-}
+const quizScores = {
+    uchiha: 0,
+    senju: 0,
+    hyuga: 0,
+    uzumaki: 0,
+};
 
 function calcularTempoRestante() {
-    const DATAATUAL = pegarDataAtual();
+    const agora = pegarDataAtual();
 
-    let anoAtual = DATAATUAL.getFullYear();
-    let mesAtual = DATAATUAL.getMonth() + 1;
-    let diaAtual = DATAATUAL.getDate();
-    let segundosAtuais = DATAATUAL.getSeconds();
+    if (agora >= DATA_FORMATURA) {
+        return { concluido: true, anos: 0, meses: 0, dias: 0, segundos: 0 };
+    }
+
+    let anos = DATA_FORMATURA.getFullYear() - agora.getFullYear();
+    let meses = DATA_FORMATURA.getMonth() - agora.getMonth();
+    let dias = DATA_FORMATURA.getDate() - agora.getDate();
+    let segundos = 59 - agora.getSeconds();
+
+    if (dias < 0) {
+        meses -= 1;
+        const ultimoDiaMesAnterior = new Date(
+            DATA_FORMATURA.getFullYear(),
+            DATA_FORMATURA.getMonth(),
+            0
+        ).getDate();
+        dias += ultimoDiaMesAnterior;
+    }
+
+    if (meses < 0) {
+        anos -= 1;
+        meses += 12;
+    }
 
     return {
-        anos: anoFormatura - anoAtual,
-
-        meses: mesFormatura - mesAtual,
-
-        dias: diaFormatura - diaAtual,
-
-        segundos: segundosFormatura - segundosAtuais,
+        concluido: false,
+        anos,
+        meses,
+        dias,
+        segundos,
     };
 }
 
 function gerarTextoFormatura() {
-    let tempo = calcularTempoRestante();
+    const tempo = calcularTempoRestante();
 
-    if (tempo.anos <= 0 && tempo.meses <= 0 && tempo.dias <= 0) {
-        return "🎓 Curso Concluído!";
+    if (tempo.concluido) {
+        return "🎓 Missão cumprida: Formatura concluída!";
     }
 
-    let texto = "Tempo restante para formatura: ";
+    const partes = [];
 
-    // Ano
     if (tempo.anos > 0) {
-        if (tempo.anos === 1) {
-            texto += `${tempo.anos} ano, `;
-        } else {
-            texto += `${tempo.anos} anos, `;
-        }
+        partes.push(tempo.anos === 1 ? `${tempo.anos} ano` : `${tempo.anos} anos`);
     }
 
-    // Mês
     if (tempo.meses > 0) {
-        if (tempo.meses === 1) {
-            texto += `${tempo.meses} mês, `;
-        } else {
-            texto += `${tempo.meses} meses, `;
-        }
+        partes.push(tempo.meses === 1 ? `${tempo.meses} mês` : `${tempo.meses} meses`);
     }
 
-    // Dia
     if (tempo.dias > 0) {
-        if (tempo.dias === 1) {
-            texto += `${tempo.dias} dia `;
-        } else {
-            texto += `${tempo.dias} dias `;
-        }
+        partes.push(tempo.dias === 1 ? `${tempo.dias} dia` : `${tempo.dias} dias`);
     }
 
-    // Segundo
-    if (tempo.segundos > 0) {
-        texto += `e ${tempo.segundos} segundos`;
+    partes.push(`${tempo.segundos} ${tempo.segundos === 1 ? "segundo" : "segundos"}`);
+
+    if (partes.length === 1) {
+        return `Tempo restante para formatura: ${partes[0]}`;
     }
 
-    return texto;
+    const ultimaParte = partes.pop();
+    return `Tempo restante para formatura: ${partes.join(", ")} e ${ultimaParte}`;
 }
 
 function atualizarTempo() {
-    const textoCompleto = `${minhaBio}\n\n${dataFormaturaTexto}\n\nTempo restante para formatura: ${gerarTextoFormatura()}\n\nMinha Jornada Ninja\n${minhaNarrativa}`;
+    const textoCompleto = `${minhaBio}\n\n${dataFormaturaTexto}\n${gerarTextoFormatura()}\n\nMinha Jornada Ninja\n${minhaNarrativa}`;
     mostrarTexto("textoBioCompleto", textoCompleto);
 }
 
-function verificarAprovacao(nota) {
-    return nota >= 6 ? "Aprovado" : "Reprovado";
-}
-
-function mostrarNota(nota) {
-    let resultado = verificarAprovacao(nota);
-    criarAlerta(`
-        <strong>📜 Relatório da Academia</strong><br>
-        Nota: <span class="destaque-nota">${nota}</span> — Status: <span class="destaque-status">${resultado}</span>
-    `, 'relatorio');
-}
-
-function mostrarDiaSemana() {
-    const DATAATUAL = pegarDataAtual();
-    let diaNumero = DATAATUAL.getDay() + 1;
-    let diaTexto = obterDiaSemana(diaNumero);
-    criarAlerta(`
-        <strong>📅 Data Ninja</strong><br>
-        Hoje é: <span class="destaque-data">${diaTexto}</span>
-    `, 'data');
-}
-
-function criarAlerta(conteudo, tipo) {
-    // Remove alertas antigos do mesmo tipo (opcional)
-    const antigos = document.querySelectorAll(`.alerta-ninja-${tipo}`);
-    antigos.forEach(el => el.remove());
-
-    const div = document.createElement('div');
-    div.className = `alerta-ninja alerta-ninja-${tipo}`;
-    div.innerHTML = conteudo;
-    document.body.appendChild(div);
-}
-
-function obterDiaSemana(numero) {
-    switch (numero) {
-        case 1: return "Domingo";
-        case 2: return "Segunda-feira";
-        case 3: return "Terça-feira";
-        case 4: return "Quarta-feira";
-        case 5: return "Quinta-feira";
-        case 6: return "Sexta-feira";
-        case 7: return "Sábado";
-        default: return "Dia inválido";
-    }
-}
-
-function mostrarDiaSemana() {
-    const DATAATUAL = pegarDataAtual();
-    let diaNumero = DATAATUAL.getDay() + 1;
-    let diaTexto = obterDiaSemana(diaNumero);
-
-    document.write(`
-        <div class="alerta-ninja" style="margin-top: 110px !important;">
-            <strong>📅 Data Ninja</strong>
-            Hoje é: <span class="destaque-data">${diaTexto}</span>
-        </div>
-    `);
-}
-
 function estilizarResultadoQuiz() {
-    resultadoQuiz.style.backgroundColor = "#FF8C00";
-
-    resultadoQuiz.style.padding = "12px";
-
-    resultadoQuiz.style.borderRadius = "8px";
-
-    resultadoQuiz.style.marginTop = "10px";
-
+    resultadoQuiz.style.backgroundColor = "rgba(255, 140, 0, 0.14)";
+    resultadoQuiz.style.border = "1px solid rgba(255, 140, 0, 0.45)";
+    resultadoQuiz.style.padding = "18px 20px";
+    resultadoQuiz.style.borderRadius = "12px";
+    resultadoQuiz.style.marginTop = "16px";
     resultadoQuiz.style.color = "#fff";
 }
 
-function mostrarClaUchiha() {
+const perfisQuiz = {
+    uchiha: {
+        titulo: "🔴 Seu Clã: Uchiha (Front-End & UI/UX — Criatividade Visual)",
+        descricao:
+            "Com o poder visual do Sharingan, você domina interfaces reativas, animações fluidas e experiências visuais que hipnotizam o usuário.",
+        jutsuAssinatura: "Katon: Componentização Suprema & Design Responsivo",
+    },
+    senju: {
+        titulo: "🌳 Seu Clã: Senju (Back-End & Arquitetura — Força e Lógica)",
+        descricao:
+            "Assim como Hashirama ergueu a Vila da Folha, você constrói a fundação robusta dos sistemas: APIs seguras, regras de negócio sólidas e bancos de dados escaláveis.",
+        jutsuAssinatura: "Mokuton: Arquitetura de Sistemas & SQL Avançado",
+    },
+    hyuga: {
+        titulo: "👁️ Seu Clã: Hyuga (QA, Segurança & Testes — Precisão Absoluta)",
+        descricao:
+            "Nenhum ponto cego escapa ao seu Byakugan! Você enxerga falhas ocultas no fluxo de dados, protege a aplicação e garante qualidade impecável em produção.",
+        jutsuAssinatura: "Punho Gentil: Debugging Cirúrgico & Testes Automatizados",
+    },
+    uzumaki: {
+        titulo: "⚡ Seu Clã: Uzumaki (Fullstack, IA & DevOps — Energia Disruptiva)",
+        descricao:
+            "Com reservas inesgotáveis de chakra e criatividade, você integra Inteligência Artificial (RAG), containers e automação para resolver problemas complexos.",
+        jutsuAssinatura: "Rasengan: Integração de IA, Docker & Deploy Contínuo",
+    },
+};
+
+const perguntasQuiz = [
+    {
+        pergunta: "1. Qual é o seu foco principal ao iniciar um novo projeto?",
+        opcoes: {
+            uchiha: "🎨 Interfaces criativas, animações e design impecável",
+            senju: "⚙️ Arquitetura sólida, regras de negócio e banco de dados",
+            hyuga: "👁️ Validação rigorosa, testes e código à prova de falhas",
+            uzumaki: "⚡ Automação, IA, deploy rápido e soluções disruptivas",
+        },
+    },
+    {
+        pergunta: "2. Um bug crítico surge em produção! Qual é o seu Jutsu imediato?",
+        opcoes: {
+            uchiha: "🎨 Inspeciono o DOM/CSS e protejo a experiência visual do usuário",
+            senju: "⚙️ Rastreio logs do servidor e queries SQL até eliminar a causa raiz",
+            hyuga: "👁️ Ativo o Byakugan no debugger e crio testes para blindar o sistema",
+            uzumaki: "⚡ Isolo o container, aplico um hotfix ágil e automatizo o monitoramento",
+        },
+    },
+    {
+        pergunta: "3. Qual equipamento ninja jamais pode faltar no seu arsenal?",
+        opcoes: {
+            uchiha: "🎨 CSS moderno, animações interativas e bibliotecas de UI",
+            senju: "⚙️ Python, Flask/Node.js, APIs REST e SQLite/PostgreSQL",
+            hyuga: "👁️ Suíte de testes, validação CSRF/Rate-Limiting e código limpo",
+            uzumaki: "⚡ Inteligência Artificial (RAG/Gemini), Docker e Deploy em Cloud",
+        },
+    },
+];
+
+let indicePerguntaQuiz = 0;
+
+function renderizarPerguntaQuiz() {
+    const stepBadge = document.getElementById("quiz-progresso-texto");
+    const barraFill = document.getElementById("quiz-barra-preenchida");
+    const perguntaTitulo = document.getElementById("quiz-pergunta-titulo");
+    const opcoesContainer = document.getElementById("quiz-opcoes");
+
+    const dadosPergunta = perguntasQuiz[indicePerguntaQuiz];
+    if (!dadosPergunta) return;
+
+    if (stepBadge) {
+        stepBadge.textContent = `Pergunta ${indicePerguntaQuiz + 1} de ${perguntasQuiz.length}`;
+    }
+    if (barraFill) {
+        const pct = ((indicePerguntaQuiz + 1) / perguntasQuiz.length) * 100;
+        barraFill.style.width = `${pct}%`;
+    }
+    if (perguntaTitulo) {
+        perguntaTitulo.textContent = dadosPergunta.pergunta;
+        perguntaTitulo.style.display = "block";
+    }
+    if (opcoesContainer) {
+        opcoesContainer.style.display = "grid";
+    }
+
+    if (btnVisual) btnVisual.textContent = dadosPergunta.opcoes.uchiha;
+    if (btnLogica) btnLogica.textContent = dadosPergunta.opcoes.senju;
+    if (btnHyuga) btnHyuga.textContent = dadosPergunta.opcoes.hyuga;
+    if (btnUzumaki) btnUzumaki.textContent = dadosPergunta.opcoes.uzumaki;
+}
+
+function finalizarQuiz(ultimoClanEscolhido) {
+    if (!resultadoQuiz) return;
+
+    const stepBadge = document.getElementById("quiz-progresso-texto");
+    const perguntaTitulo = document.getElementById("quiz-pergunta-titulo");
+    const opcoesContainer = document.getElementById("quiz-opcoes");
+
+    const maiorPontuacao = Math.max(...Object.values(quizScores));
+    const empatados = Object.keys(quizScores).filter(
+        (clan) => quizScores[clan] === maiorPontuacao
+    );
+
+    const clanVencedor = empatados.includes(ultimoClanEscolhido)
+        ? ultimoClanEscolhido
+        : empatados[0];
+
+    const perfil = perfisQuiz[clanVencedor];
+    if (!perfil) return;
+
+    if (stepBadge) stepBadge.textContent = "✅ Exame Concluído!";
+    if (perguntaTitulo) perguntaTitulo.style.display = "none";
+    if (opcoesContainer) opcoesContainer.style.display = "none";
+
     resultadoQuiz.innerHTML = `
-        <strong>🔴 Clã Uchiha!</strong><br>
-        Você tem um perfil Front-End: criativo, preciso e focado em interfaces incríveis. Como os Uchiha, você busca aperfeiçoar seus poderes visuais.
+        <div class="quiz-resultado-card">
+            <strong class="quiz-resultado-titulo">${perfil.titulo}</strong>
+            <p class="quiz-resultado-desc">${perfil.descricao}</p>
+            <p class="quiz-resultado-jutsu">📜 <strong>Jutsu Assinatura:</strong> ${perfil.jutsuAssinatura}</p>
+            <button type="button" id="btnRefazerQuiz" class="btn-refazer-quiz">🔄 Refazer Exame de Clã</button>
+        </div>
     `;
 
     estilizarResultadoQuiz();
-}
 
-function mostrarClanSenju() {
-    resultadoQuiz.innerHTML = `
-        <strong>🌳 Clã Senju!</strong><br>
-        Você tem um perfil Back-End: estratégico, lógico e focado em sistemas robustos. Como os Senju, você traz força e profundidade para os fundamentos.
-    `;
-
-    estilizarResultadoQuiz();
-}
-
-function mostrarClanHyuga() {
-    resultadoQuiz.innerHTML = `
-        <strong>👁️ Clã Hyuga!</strong><br>
-        Você tem um perfil analítico: preciso, detalhista e focado em debugging e testes. Como os Hyuga, você enxerga cada detalhe e elimina erros.
-    `;
-
-    estilizarResultadoQuiz();
-}
-
-function mostrarClanUzumaki() {
-    resultadoQuiz.innerHTML = `
-        <strong>⚡ Clã Uzumaki!</strong><br>
-        Você tem um perfil inovador: criativo, persistente e focado em soluções disruptivas. Como os Uzumaki, você traz energia e determinação a cada desafio.
-    `;
-
-    estilizarResultadoQuiz();
-}
-
-function exibirCla() {
-    let scores = {
-        uchiha: pontosFront,
-        senju: pontosBack,
-        hyuga: pontosHyuga,
-        uzumaki: pontosUzumaki
-    };
-
-    let clanMax = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
-
-    if (clanMax === "uchiha") {
-        resultadoQuiz.innerHTML = "<strong>🔴 Seu Clã: Uchiha (Front-End - Criatividade Visual)</strong>";
-    } else if (clanMax === "senju") {
-        resultadoQuiz.innerHTML = "<strong>🌳 Seu Clã: Senju (Back-End - Força e Lógica)</strong>";
-    } else if (clanMax === "hyuga") {
-        resultadoQuiz.innerHTML = "<strong>👁️ Seu Clã: Hyuga (QA/Testes - Precisão Absoluta)</strong>";
-    } else if (clanMax === "uzumaki") {
-        resultadoQuiz.innerHTML = "<strong>⚡ Seu Clã: Uzumaki (DevOps/Inovação - Energia Disruptiva)</strong>";
+    const btnRefazer = document.getElementById("btnRefazerQuiz");
+    if (btnRefazer) {
+        btnRefazer.addEventListener("click", reiniciarQuiz);
     }
 }
 
-// Eventos do quiz
-btnVisual.addEventListener("click", function () {
-    pontosFront++;
+function selecionarClanQuiz(clanSelecionado) {
+    quizScores[clanSelecionado] = (quizScores[clanSelecionado] || 0) + 1;
 
-    mostrarClaUchiha();
-
-    exibirCla();
-});
-
-btnLogica.addEventListener("click", function () {
-    pontosBack++;
-
-    mostrarClanSenju();
-
-    exibirCla();
-});
-
-btnHyuga.addEventListener("click", function () {
-    pontosHyuga++;
-
-    mostrarClanHyuga();
-
-    exibirCla();
-});
-
-btnUzumaki.addEventListener("click", function () {
-    pontosUzumaki++;
-
-    mostrarClanUzumaki();
-
-    exibirCla();
-});
-
-if (caixa) {
-    caixa.innerText = "Esse texto foi mudado pelo JS";
+    if (indicePerguntaQuiz < perguntasQuiz.length - 1) {
+        indicePerguntaQuiz += 1;
+        renderizarPerguntaQuiz();
+    } else {
+        finalizarQuiz(clanSelecionado);
+    }
 }
+
+function reiniciarQuiz() {
+    Object.keys(quizScores).forEach((clan) => {
+        quizScores[clan] = 0;
+    });
+    indicePerguntaQuiz = 0;
+    if (resultadoQuiz) {
+        resultadoQuiz.innerHTML = "";
+        resultadoQuiz.removeAttribute("style");
+    }
+    renderizarPerguntaQuiz();
+}
+
+if (btnVisual) {
+    btnVisual.addEventListener("click", () => selecionarClanQuiz("uchiha"));
+}
+
+if (btnLogica) {
+    btnLogica.addEventListener("click", () => selecionarClanQuiz("senju"));
+}
+
+if (btnHyuga) {
+    btnHyuga.addEventListener("click", () => selecionarClanQuiz("hyuga"));
+}
+
+if (btnUzumaki) {
+    btnUzumaki.addEventListener("click", () => selecionarClanQuiz("uzumaki"));
+}
+
+const dicasShinobi = [
+    "🔥 'Código limpo é como um jutsu bem executado: rápido, preciso e sem desperdício de chakra!'",
+    "⚡ 'Não importa quantos bugs apareçam no caminho, nunca voltar atrás na minha palavra é o meu jeito ninja de programar!'",
+    "🌿 'Um bom banco de dados é a fundação da vila: protege a informação e sustenta todas as missões.'",
+    "🌀 'A verdadeira maestria Fullstack une a velocidade do Raio no Front-End com a solidez da Terra no Back-End.'",
+];
+let indiceDicaAtual = 0;
 
 if (botaoMudaTexto) {
     botaoMudaTexto.addEventListener("click", function () {
-        caixa.innerText = "Você mudou o texto clicando no botão!";
-        caixa.style.backgroundColor = "#f0a";
+        if (!caixa) return;
+        caixa.innerText = dicasShinobi[indiceDicaAtual];
+        caixa.style.backgroundColor = "rgba(255, 140, 0, 0.22)";
+        caixa.style.borderColor = "rgba(255, 140, 0, 0.5)";
+        indiceDicaAtual = (indiceDicaAtual + 1) % dicasShinobi.length;
+    });
+}
+
+function enviarSaudacao() {
+    if (!inputNome || !caixa) return;
+    const texto = inputNome.value.trim();
+
+    if (texto === "") {
+        caixa.innerText = "⚠️ Digite seu nome ou mensagem antes de registrar no mural!";
+        caixa.style.backgroundColor = "rgba(184, 134, 11, 0.35)";
+        return;
+    }
+
+    caixa.innerText = `🍥 Olá, ${texto}! Sua presença foi registrada no Livro Bingo de aliados de Konoha!`;
+    caixa.style.backgroundColor = "rgba(60, 138, 198, 0.3)";
+    inputNome.value = "";
+}
+
+const btnWhatsappContato = document.getElementById("btnWhatsappContato");
+if (btnWhatsappContato) {
+    btnWhatsappContato.addEventListener("click", () => {
+        const texto = inputNome ? inputNome.value.trim() : "";
+        const msg = texto
+            ? `Olá Hudson! Aqui é ${texto}, vi seu Portfólio Ninja e gostaria de conversar!`
+            : "Olá Hudson! Vi seu Portfólio Ninja e gostaria de conversar!";
+        const url = `https://wa.me/5537999538632?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
     });
 }
 
 if (botaoEnviar) {
-    botaoEnviar.addEventListener("click", function () {
-        let texto = inputNome.value.trim();
+    botaoEnviar.addEventListener("click", enviarSaudacao);
+}
 
-        if (texto === "") {
-            caixa.innerText = "Digite seu nome antes de enviar!";
-            caixa.style.backgroundColor = "#ff4";
-            return;
+if (inputNome) {
+    inputNome.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            enviarSaudacao();
         }
-
-        console.log(texto);
-        caixa.innerText = `Olá, ${texto}! Bem-vindo ao meu portfólio!`;
-        caixa.style.backgroundColor = "#0af";
-        inputNome.value = "";
     });
 }
 
 const paragrafos = document.querySelectorAll(".paragrafo");
 let contadorParagrafo3 = 0;
+let cronometroInterval = null;
+let segundosCronometro = 0;
+
+function formatarCronometro(totalSegundos) {
+    const horas = Math.floor(totalSegundos / 3600);
+    const minutos = Math.floor((totalSegundos % 3600) / 60);
+    const segundos = totalSegundos % 60;
+    return [horas, minutos, segundos]
+        .map((valor) => String(valor).padStart(2, "0"))
+        .join(":");
+}
+
+function atualizarDisplayCronometro() {
+    if (cronometroDisplay) {
+        cronometroDisplay.innerText = formatarCronometro(segundosCronometro);
+    }
+}
+
+function iniciarCronometro() {
+    if (cronometroInterval) return;
+    cronometroInterval = setInterval(() => {
+        segundosCronometro += 1;
+        atualizarDisplayCronometro();
+    }, 1000);
+}
+
+function pausarCronometro() {
+    if (cronometroInterval) {
+        clearInterval(cronometroInterval);
+        cronometroInterval = null;
+    }
+}
+
+function reiniciarCronometro() {
+    pausarCronometro();
+    segundosCronometro = 0;
+    atualizarDisplayCronometro();
+}
+
+if (btnStartCrono) {
+    btnStartCrono.addEventListener("click", iniciarCronometro);
+}
+
+if (btnPauseCrono) {
+    btnPauseCrono.addEventListener("click", pausarCronometro);
+}
+
+if (btnResetCrono) {
+    btnResetCrono.addEventListener("click", reiniciarCronometro);
+}
 
 paragrafos.forEach((paragrafo, index) => {
-    paragrafo.addEventListener("click", function () {
+    paragrafo.addEventListener("click", () => {
         paragrafos.forEach((item) => item.classList.remove("ativo"));
         paragrafo.classList.add("ativo");
 
         if (index === 0) {
-            paragrafo.innerText = "Chakra em alerta!";
+            paragrafo.innerText = "⚡ Status de Chakra: Chakra em alerta!";
             paragrafo.style.backgroundColor = "rgba(255, 102, 0, 0.35)";
         } else if (index === 1) {
-            paragrafo.innerText = "Ativado: missão aceita!";
+            paragrafo.innerText = "📜 Ativado: missão aceita!";
             paragrafo.style.color = "#fff";
             paragrafo.style.backgroundColor = "rgba(60, 138, 198, 0.35)";
         } else if (index === 2) {
             contadorParagrafo3 += 1;
-            paragrafo.innerText = ` Clicado ${contadorParagrafo3} vezes.`;
+            const sufixo = contadorParagrafo3 === 1 ? "vez" : "vezes";
+            paragrafo.innerText = `🎯 Contador Cliques: Clicado ${contadorParagrafo3} ${sufixo}.`;
             paragrafo.style.backgroundColor = "rgba(102, 0, 255, 0.25)";
         }
     });
@@ -508,26 +637,73 @@ function criarSkill(skill) {
 }
 
 function mostrarSkills(lista) {
-    let container = document.getElementById("minhasSkills");
+    const container = document.getElementById("minhasSkills");
+    if (!container) return;
 
-    for (let i = 0; i < lista.length; i++) {
-        let skillElemento = criarSkill(lista[i]);
+    container.innerHTML = "";
 
+    lista.forEach((skill) => {
+        const skillElemento = criarSkill(skill);
         container.appendChild(skillElemento);
-    }
+    });
+}
+
+function configurarFiltroSkills() {
+    const botoesLegenda = document.querySelectorAll(".skills-legenda .legenda-item");
+    if (!botoesLegenda.length) return;
+
+    botoesLegenda.forEach((botao) => {
+        botao.addEventListener("click", () => {
+            botoesLegenda.forEach((b) => b.classList.remove("ativo"));
+            botao.classList.add("ativo");
+
+            const chakraFiltro = botao.getAttribute("data-chakra");
+            if (!chakraFiltro || chakraFiltro === "todos") {
+                mostrarSkills(minhasSkills);
+            } else {
+                const filtradas = minhasSkills.filter((s) => s.chakra === chakraFiltro);
+                mostrarSkills(filtradas);
+            }
+        });
+    });
 }
 
 function criarCardProjeto(projeto) {
     let card = document.createElement("div");
     card.className = "missao-card";
 
-    let statusClass = projeto.status.toLowerCase().replace(/\s+/g, "-");
+    let statusClass = projeto.status
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, "-");
+
+    let rankClass =
+        projeto.rank === "Rank S" || projeto.rank === "Kage" ? "badge-rank-s" : "";
+
+    let linksHtml = "";
+    if (projeto.linkDeploy || projeto.linkGithub) {
+        linksHtml = `
+            <div class="missao-links">
+                ${
+                    projeto.linkDeploy
+                        ? `<a href="${projeto.linkDeploy}" target="_blank" rel="noopener noreferrer" class="btn-missao btn-missao-deploy">🌐 Acessar Projeto</a>`
+                        : ""
+                }
+                ${
+                    projeto.linkGithub
+                        ? `<a href="${projeto.linkGithub}" target="_blank" rel="noopener noreferrer" class="btn-missao btn-missao-github">💻 GitHub</a>`
+                        : ""
+                }
+            </div>
+        `;
+    }
 
     card.innerHTML = `
         <div class="missao-header">
             <h3>${projeto.nome}</h3>
             <div class="missao-badges">
-                <span class="badge badge-rank">Rank: ${projeto.rank}</span>
+                <span class="badge badge-rank ${rankClass}">Rank: ${projeto.rank}</span>
                 <span class="badge badge-status ${statusClass}">${projeto.status}</span>
             </div>
         </div>
@@ -537,6 +713,7 @@ function criarCardProjeto(projeto) {
             <p><strong>Conhecimentos:</strong> ${projeto.conhecimentosAplicados.join(", ")}</p>
             <p>${projeto.descricao}</p>
         </div>
+        ${linksHtml}
     `;
 
     return card;
@@ -574,6 +751,10 @@ function atualizarProjetosFiltrados() {
 function popularFiltros() {
     const statusSelect = document.getElementById("filtroStatus");
     const rankSelect = document.getElementById("filtroRank");
+    if (!statusSelect || !rankSelect) return;
+
+    statusSelect.innerHTML = "";
+    rankSelect.innerHTML = "";
 
     const statusUnicos = ["Todos", ...new Set(projetos.map((projeto) => projeto.status))];
     const rankUnicos = ["Todos", ...new Set(projetos.map((projeto) => projeto.rank))];
@@ -596,19 +777,16 @@ function popularFiltros() {
     rankSelect.addEventListener("change", atualizarProjetosFiltrados);
 }
 
-carregarInformacoes();
-
-mostrarTipos();
-
-mostrarNota(8);
-
-mostrarDiaSemana();
-
-mostrarSkills(minhasSkills);
-
-popularFiltros();
-
-atualizarProjetosFiltrados();
+document.addEventListener("DOMContentLoaded", () => {
+    carregarInformacoes();
+    mostrarSkills(minhasSkills);
+    configurarFiltroSkills();
+    popularFiltros();
+    atualizarProjetosFiltrados();
+    atualizarPontuacaoNinja();
+    atualizarTempo();
+    setInterval(atualizarTempo, 1000);
+});
 
 // ───────────────── PONTUAÇÃO NINJA ─────────────────
 
@@ -624,6 +802,8 @@ function calcularPontuacaoNinja() {
                 pontosTotal += 2;
             } else if (projeto.rank === "Jounin") {
                 pontosTotal += 3;
+            } else if (projeto.rank === "Rank S" || projeto.rank === "Kage") {
+                pontosTotal += 5;
             }
         }
     });
@@ -636,8 +816,10 @@ function obterNivelNinja(pontos) {
         return "Genin";
     } else if (pontos < 10) {
         return "Chuunin";
-    } else {
+    } else if (pontos < 12) {
         return "Jounin";
+    } else {
+        return "Hokage";
     }
 }
 
@@ -669,13 +851,6 @@ function atualizarPontuacaoNinja() {
     document.getElementById("textoProgresso").textContent = textoProgresso;
 }
 
-atualizarPontuacaoNinja();
-
-atualizarTempo();
-
-
-setInterval(atualizarTempo, 1000);
-
 //api Naruto
 // Lista de 100 personagens famosos
 const ninjasFamosos = [
@@ -705,46 +880,103 @@ const ninjasFamosos = [
     "Shizune", "Tonbo Tobitake", "Might Duy", "Akamaru"
 ];
 
+let cachePersonagens = null;
+let ultimoNinjaInvocado = null;
+
 async function carregarNinja() {
     const statusElement = document.getElementById("statusNinja");
-    if (statusElement) statusElement.innerText = "🔄 Buscando ninja lendário...";
+    const btnNinjaEl = document.getElementById("btnNinja");
+    const ninjaContainer = document.getElementById("ninja");
+
+    if (statusElement) statusElement.innerText = "結印... Kuchiyose no Jutsu! (Invocando...)";
+    if (btnNinjaEl) btnNinjaEl.disabled = true;
+
+    if (ninjaContainer) {
+        ninjaContainer.innerHTML = `
+            <div class="kuchiyose-smoke-box" aria-hidden="true">
+                <div class="kuchiyose-seal">術</div>
+                <div class="smoke-puff puff-1">💨</div>
+                <div class="smoke-puff puff-2">☁️</div>
+                <div class="smoke-puff puff-3">💨</div>
+                <p class="kuchiyose-text">Kuchiyose no Jutsu!</p>
+            </div>
+        `;
+    }
 
     try {
-        const resposta = await fetch('https://dattebayo-api.onrender.com/characters?limit=150');
-        const dados = await resposta.json();
+        const delayMinimo = new Promise((resolve) => setTimeout(resolve, 550));
 
-        const personagensEncontrados = dados.characters.filter(character =>
+        if (!cachePersonagens) {
+            const resposta = await fetch("https://dattebayo-api.onrender.com/characters?limit=150");
+            if (!resposta.ok) {
+                throw new Error(`Erro HTTP: ${resposta.status}`);
+            }
+            const dados = await resposta.json();
+            cachePersonagens = Array.isArray(dados.characters) ? dados.characters : [];
+        }
+
+        await delayMinimo;
+
+        const personagensEncontrados = cachePersonagens.filter((character) =>
             ninjasFamosos.includes(character.name)
         );
 
-        if (personagensEncontrados.length === 0) {
-            const randomIndex = Math.floor(Math.random() * dados.characters.length);
-            exibirPersonagem(dados.characters[randomIndex]);
-            if (statusElement) statusElement.innerText = "⚠️ Nenhum famoso encontrado, exibindo ninja aleatório.";
-            return;
+        const listaBase =
+            personagensEncontrados.length > 0 ? personagensEncontrados : cachePersonagens;
+
+        if (listaBase.length === 0) {
+            throw new Error("Nenhum personagem retornado pela API.");
         }
 
-        const randomIndex = Math.floor(Math.random() * personagensEncontrados.length);
-        const personagem = personagensEncontrados[randomIndex];
+        let candidatos = listaBase;
+        if (listaBase.length > 1 && ultimoNinjaInvocado) {
+            candidatos = listaBase.filter((c) => c.name !== ultimoNinjaInvocado);
+        }
+
+        const randomIndex = Math.floor(Math.random() * candidatos.length);
+        const personagem = candidatos[randomIndex];
+        ultimoNinjaInvocado = personagem.name;
+
         exibirPersonagem(personagem);
-        if (statusElement) statusElement.innerText = "✅ Ninja lendário invocado!";
+        if (statusElement) {
+            statusElement.innerText =
+                personagensEncontrados.length > 0
+                    ? "✅ Ninja lendário invocado!"
+                    : "⚠️ Nenhum famoso encontrado, exibindo ninja aleatório.";
+        }
     } catch (erro) {
         console.error("Erro na invocação:", erro);
         if (statusElement) statusElement.innerText = "❌ Falha na invocação. Tente novamente!";
-        document.getElementById("ninja").innerHTML = "<p style='color: red; text-align: center;'>Falha ao carregar o perfil do ninja.</p>";
+        if (ninjaContainer) {
+            ninjaContainer.innerHTML =
+                "<p style='color: #ff6b6b; text-align: center;'>Falha ao carregar o perfil do ninja.</p>";
+        }
+    } finally {
+        if (btnNinjaEl) btnNinjaEl.disabled = false;
     }
 }
 
 function exibirPersonagem(dados) {
-    let imagem = dados.images && dados.images.length > 0 ? dados.images[0] : "https://via.placeholder.com/300";
+    let imagem =
+        dados.images && dados.images.length > 0 ? dados.images[0] : "img/favicon.svg";
     let clan = dados.personal?.clan ? dados.personal.clan : "Desconhecido";
     let vila = dados.personal?.affiliation ? dados.personal.affiliation : "Desconhecida";
-    let rank = dados.rank?.ninjaRank ? (typeof dados.rank.ninjaRank === 'object' ? Object.values(dados.rank.ninjaRank)[0] : dados.rank.ninjaRank) : "Desconhecido";
-    let jutsus = dados.jutsu && dados.jutsu.length > 0 ? dados.jutsu.slice(0, 3).join(", ") : "Não informado";
+    let rank = dados.rank?.ninjaRank
+        ? typeof dados.rank.ninjaRank === "object"
+            ? Object.values(dados.rank.ninjaRank)[0]
+            : dados.rank.ninjaRank
+        : "Desconhecido";
+    let jutsus =
+        dados.jutsu && dados.jutsu.length > 0
+            ? dados.jutsu.slice(0, 3).join(", ")
+            : "Não informado";
 
-    document.getElementById("ninja").innerHTML = `
+    const container = document.getElementById("ninja");
+    if (!container) return;
+
+    container.innerHTML = `
         <div class="cardNaruto">
-            <img src="${imagem}" alt="${dados.name}">
+            <img src="${imagem}" alt="${dados.name}" onerror="this.onerror=null;this.src='img/favicon.svg';">
             <div class="infoNaruto">
                 <h2>${dados.name}</h2>
                 <p><strong>Clã:</strong> ${clan}</p>
@@ -757,7 +989,9 @@ function exibirPersonagem(dados) {
 }
 
 const btnNinja = document.getElementById("btnNinja");
-btnNinja.addEventListener("click", carregarNinja);
+if (btnNinja) {
+    btnNinja.addEventListener("click", carregarNinja);
+}
 
 /*---------------------- SHARINGAN -----------------*/
 const sharingans = document.querySelectorAll(".sharingan");
@@ -770,54 +1004,95 @@ sharingans.forEach((sharinganOlho) => {
         let targetY = 0;
         let currentX = 0;
         let currentY = 0;
+        let animando = false;
 
         const maxDistance = 10;
 
-        document.addEventListener("mousemove", function (event) {
-            const rect = sharinganOlho.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-
-            const deltaX = event.clientX - centerX;
-            const deltaY = event.clientY - centerY;
-            const distance = Math.hypot(deltaX, deltaY);
-            const clampedDistance = Math.min(distance, maxDistance);
-
-            targetX = distance === 0 ? 0 : (deltaX / distance) * clampedDistance;
-            targetY = distance === 0 ? 0 : (deltaY / distance) * clampedDistance;
-        });
-
         function animatePupila() {
-            currentX += (targetX - currentX) * 0.1;
-            currentY += (targetY - currentY) * 0.1;
+            currentX += (targetX - currentX) * 0.12;
+            currentY += (targetY - currentY) * 0.12;
 
-            pupila.style.transform = `translate(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px))`;
-            requestAnimationFrame(animatePupila);
+            pupila.style.transform = `translate(calc(-50% + ${currentX.toFixed(2)}px), calc(-50% + ${currentY.toFixed(2)}px))`;
+
+            if (Math.hypot(targetX - currentX, targetY - currentY) > 0.05) {
+                requestAnimationFrame(animatePupila);
+            } else {
+                animando = false;
+            }
         }
 
-        animatePupila();
+        document.addEventListener(
+            "mousemove",
+            function (event) {
+                const rect = sharinganOlho.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const deltaX = event.clientX - centerX;
+                const deltaY = event.clientY - centerY;
+                const distance = Math.hypot(deltaX, deltaY);
+                const clampedDistance = Math.min(distance, maxDistance);
+
+                targetX = distance === 0 ? 0 : (deltaX / distance) * clampedDistance;
+                targetY = distance === 0 ? 0 : (deltaY / distance) * clampedDistance;
+
+                if (!animando) {
+                    animando = true;
+                    requestAnimationFrame(animatePupila);
+                }
+            },
+            { passive: true }
+        );
     }
 });
+
+// ───────────────── CONTROLE DO SHARINGAN ─────────────────
+const btnSharingan = document.getElementById("btnSharingan");
+const containerOlhos = document.querySelector(".olhos");
+
+if (btnSharingan && containerOlhos) {
+    btnSharingan.addEventListener("click", () => {
+        const estaOculto = containerOlhos.classList.toggle("olhos-ocultos");
+        const sharinganText = btnSharingan.querySelector(".sharingan-text");
+
+        if (estaOculto) {
+            btnSharingan.classList.remove("active");
+            btnSharingan.setAttribute("aria-pressed", "false");
+            if (sharinganText) sharinganText.textContent = "Sharingan: OFF";
+        } else {
+            btnSharingan.classList.add("active");
+            btnSharingan.setAttribute("aria-pressed", "true");
+            if (sharinganText) sharinganText.textContent = "Sharingan: ON";
+        }
+    });
+}
 
 // ───────────────── MÚSICA DE FUNDO ─────────────────
 const btnMusic = document.getElementById("btnMusic");
 const bgMusic = document.getElementById("bgMusic");
 
 if (btnMusic && bgMusic) {
-    // Configura o volume inicial da música (opcional, 0.5 = 50%)
     bgMusic.volume = 0.4;
 
     btnMusic.addEventListener("click", () => {
         const musicText = btnMusic.querySelector(".music-text");
 
         if (bgMusic.paused) {
-            bgMusic.play();
-            btnMusic.classList.add("playing");
-            musicText.textContent = "Pause";
+            bgMusic
+                .play()
+                .then(() => {
+                    btnMusic.classList.add("playing");
+                    btnMusic.setAttribute("aria-pressed", "true");
+                    if (musicText) musicText.textContent = "Pause";
+                })
+                .catch((erro) => {
+                    console.error("Não foi possível reproduzir o áudio:", erro);
+                });
         } else {
             bgMusic.pause();
             btnMusic.classList.remove("playing");
-            musicText.textContent = "Play";
+            btnMusic.setAttribute("aria-pressed", "false");
+            if (musicText) musicText.textContent = "Play";
         }
     });
 }
