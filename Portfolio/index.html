@@ -20,21 +20,37 @@
 
   <body>
     <nav class="ninja-navbar" aria-label="Menu principal">
-      <a href="#databook" class="navbar-brand">🍥 Hudson Coelho</a>
-      <div class="navbar-links">
-        <a href="#databook">📜 Databook</a>
-        <a href="#pontuacao-ninja">🏆 Nível</a>
-        <a href="#skills">⚡ Jutsus</a>
-        <a href="#projetos">🎯 Missões</a>
-        <a href="#quiz">🤔 Quiz</a>
-        <a href="#interacao">⏱️ Treino &amp; Contato</a>
-        <a href="#invocacao">🍥 Invocação</a>
+      <div class="navbar-inner">
+        <a href="#databook" class="navbar-brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Hudson <span>Coelho</span></span>
+        </a>
+
+        <div class="navbar-links">
+          <a href="#databook" class="nav-link active">Sobre</a>
+          <a href="#skills" class="nav-link">Habilidades</a>
+          <a href="#projetos" class="nav-link">Projetos</a>
+          <a href="#quiz" class="nav-link">Quiz</a>
+          <a href="#invocacao" class="nav-link">Invocação</a>
+        </div>
+
+        <div class="navbar-actions">
+          <a
+            href="docs/Curriculo_Hudson_Coelho_FullStack.pdf"
+            download="Curriculo_Hudson_Coelho_FullStack.pdf"
+            class="navbar-cv"
+            title="Baixar Currículo em PDF"
+          >
+            Currículo
+          </a>
+          <a href="#interacao" class="navbar-cta">Contato</a>
+        </div>
       </div>
     </nav>
 
     <main>
       <h1 class="main-dashboard-title">
-        📝 Registro de Inteligência Shinobi: Hudson Coelho
+        Registro de Inteligência Shinobi — Hudson Coelho
       </h1>
     <div id="databook" class="dashboard-container">
       <header class="databook-frame-container">
@@ -129,6 +145,14 @@
                   <span>WhatsApp</span>
                 </a>
               </div>
+              <a
+                href="docs/Curriculo_Hudson_Coelho_FullStack.pdf"
+                download="Curriculo_Hudson_Coelho_FullStack.pdf"
+                class="databook-cv-btn"
+                title="Baixar Currículo em PDF"
+              >
+                Baixar Currículo (PDF)
+              </a>
             </div>
 
             <!-- Coluna Direita: Foto de Perfil e Placa de Nome -->
@@ -286,7 +310,7 @@
       <div class="bio-main-col">
         <section id="bioCompleto">
           <div class="bio-wrapper">
-            <h2 class="bio-destaque-titulo">📜 Relatório de Missão</h2>
+            <h2 class="bio-destaque-titulo">Relatório de Missão</h2>
             <p id="textoBioCompleto"></p>
           </div>
         </section>
@@ -294,7 +318,7 @@
     </div>
 
     <section id="pontuacao-ninja">
-      <h2>🏆 Pontuação Ninja</h2>
+      <h2>Pontuação Ninja</h2>
       <div class="ninja-stats">
         <div class="stat-box">
           <p class="stat-label">Pontos Totais</p>
@@ -316,7 +340,7 @@
     </section>
 
     <section id="skills">
-      <h2>⚡ Arsenal de Jutsus</h2>
+      <h2>Arsenal de Jutsus</h2>
       <p class="skills-subtitulo">
         Habilidades organizadas por Elemento de Chakra (clique para filtrar)
       </p>
@@ -349,7 +373,7 @@
 
     <section id="quiz">
       <div class="quiz-header-row">
-        <h2>🤔 Exame de Afinidade: Descubra seu Clã</h2>
+        <h2>Exame de Afinidade: Descubra seu Clã</h2>
         <span id="quiz-progresso-texto" class="quiz-step-badge">Pergunta 1 de 3</span>
       </div>
       <div class="quiz-barra-container">
@@ -369,7 +393,7 @@
       <div id="resultado-quiz"></div>
     </section>
     <section id="interacao">
-      <h2>⏱️ Centro de Treinamento &amp; Contato Shinobi</h2>
+      <h2>Centro de Treinamento &amp; Contato Shinobi</h2>
       <p class="interacao-subtitulo">
         Teste seus reflexos ninjas, cronometre seu foco em Modo Sábio ou envie um pergaminho de contato!
       </p>
@@ -387,9 +411,9 @@
 
         <div class="bloco-paragrafos">
           <span class="box-tag">⚡ Comandos Rápidos de Chakra</span>
-          <p class="paragrafo">⚡ Concentrar Status de Chakra</p>
-          <p class="paragrafo">📜 Aceitar Nova Missão</p>
-          <p class="paragrafo">🎯 Treino de Reflexo (Contador de Cliques)</p>
+          <p class="paragrafo" role="button" tabindex="0">⚡ Concentrar Status de Chakra</p>
+          <p class="paragrafo" role="button" tabindex="0">📜 Aceitar Nova Missão</p>
+          <p class="paragrafo" role="button" tabindex="0">🎯 Treino de Reflexo (Contador de Cliques)</p>
           <button id="mudaTexto" class="btn-dica-ninja">💡 Revelar Sabedoria Shinobi</button>
         </div>
       </div>

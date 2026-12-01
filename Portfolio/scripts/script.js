@@ -46,9 +46,18 @@ let minhasSkills = [
 
 let projetos = [
     {
-        nome: "🐱 MiauCare IA",
+        nome: "MiauCare IA",
         rank: "Rank S",
         status: "Concluída",
+        imagens: [
+            "img/projetos/miaucare1.webp",
+            "img/projetos/miaucare2.webp",
+            "img/projetos/miaucare3.webp",
+            "img/projetos/miaucare4.webp",
+            "img/projetos/miaucare5.webp",
+            "img/projetos/miaucare6.webp",
+            "img/projetos/miaucare7.webp",
+        ],
 
         tecnologias: [
             "Python",
@@ -73,9 +82,19 @@ let projetos = [
     },
 
     {
-        nome: "🛍️ Operação Loja Digital (Estilo Único ERP / PDV)",
+        nome: "Operação Loja Digital — Estilo Único ERP / PDV",
         rank: "Jounin",
         status: "Concluída",
+        imagens: [
+            "img/projetos/loja-digital1.webp",
+            "img/projetos/loja-digital2.webp",
+            "img/projetos/loja-digital3.webp",
+            "img/projetos/loja-digital4.webp",
+            "img/projetos/loja-digital5.webp",
+            "img/projetos/loja-digital6.webp",
+            "img/projetos/loja-digital7.webp",
+            "img/projetos/loja-digital8.webp",
+        ],
 
         tecnologias: [
             "Python",
@@ -99,9 +118,16 @@ let projetos = [
     },
 
     {
-        nome: "📦 Missão de Estoque",
+        nome: "Missão de Estoque",
         rank: "Chuunin",
         status: "Concluída",
+        imagens: [
+            "img/projetos/estoque1.webp",
+            "img/projetos/estoque2.webp",
+            "img/projetos/estoque3.webp",
+            "img/projetos/estoque4.webp",
+            "img/projetos/estoque5.webp",
+        ],
 
         tecnologias: ["HTML/CSS/JavaScript", "Node.js", "Express", "MySQL"],
 
@@ -117,9 +143,18 @@ let projetos = [
     },
 
     {
-        nome: "🚗 Patrulha de Estacionamento",
+        nome: "Patrulha de Estacionamento",
         rank: "Genin",
         status: "Concluída",
+        imagens: [
+            "img/projetos/estacionamento1.webp",
+            "img/projetos/estacionamento2.webp",
+            "img/projetos/estacionamento3.webp",
+            "img/projetos/estacionamento4.webp",
+            "img/projetos/estacionamento5.webp",
+            "img/projetos/estacionamento6.webp",
+            "img/projetos/estacionamento7.webp",
+        ],
 
         tecnologias: ["Python", "Tkinter", "SQLite"],
 
@@ -130,9 +165,17 @@ let projetos = [
     },
 
     {
-        nome: "💊 Operação FarmaFácil",
+        nome: "Operação FarmaFácil",
         rank: "Genin",
         status: "Concluída",
+        imagens: [
+            "img/projetos/farmafacil1.webp",
+            "img/projetos/farmafacil2.webp",
+            "img/projetos/farmafacil3.webp",
+            "img/projetos/farmafacil4.webp",
+            "img/projetos/farmafacil5.webp",
+            "img/projetos/farmafacil6.webp",
+        ],
 
         tecnologias: ["HTML/CSS/JavaScript"],
 
@@ -598,7 +641,7 @@ if (btnResetCrono) {
 }
 
 paragrafos.forEach((paragrafo, index) => {
-    paragrafo.addEventListener("click", () => {
+    const ativarParagrafo = () => {
         paragrafos.forEach((item) => item.classList.remove("ativo"));
         paragrafo.classList.add("ativo");
 
@@ -614,6 +657,14 @@ paragrafos.forEach((paragrafo, index) => {
             const sufixo = contadorParagrafo3 === 1 ? "vez" : "vezes";
             paragrafo.innerText = `🎯 Contador Cliques: Clicado ${contadorParagrafo3} ${sufixo}.`;
             paragrafo.style.backgroundColor = "rgba(102, 0, 255, 0.25)";
+        }
+    };
+
+    paragrafo.addEventListener("click", ativarParagrafo);
+    paragrafo.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            ativarParagrafo();
         }
     });
 });
@@ -668,6 +719,186 @@ function configurarFiltroSkills() {
     });
 }
 
+const estadoLightbox = {
+    imagens: [],
+    titulo: "",
+    indice: 0,
+};
+
+function atualizarSlideLightbox() {
+    const imgEl = document.getElementById("projetoLightboxImg");
+    const captionEl = document.getElementById("projetoLightboxCaption");
+    const counterEl = document.getElementById("projetoLightboxCounter");
+    const btnPrev = document.getElementById("projetoLightboxPrev");
+    const btnNext = document.getElementById("projetoLightboxNext");
+    const thumbsContainer = document.getElementById("projetoLightboxThumbs");
+
+    const total = estadoLightbox.imagens.length;
+    if (!total || !imgEl) return;
+
+    const srcAtual = estadoLightbox.imagens[estadoLightbox.indice];
+    imgEl.src = srcAtual;
+    imgEl.alt = `${estadoLightbox.titulo} — Imagem ${estadoLightbox.indice + 1} de ${total}`;
+
+    if (captionEl) captionEl.textContent = estadoLightbox.titulo;
+    if (counterEl) {
+        counterEl.textContent = total > 1 ? `${estadoLightbox.indice + 1} / ${total}` : "";
+        counterEl.style.display = total > 1 ? "inline-block" : "none";
+    }
+    if (btnPrev) btnPrev.style.display = total > 1 ? "flex" : "none";
+    if (btnNext) btnNext.style.display = total > 1 ? "flex" : "none";
+
+    if (thumbsContainer) {
+        thumbsContainer.textContent = "";
+        thumbsContainer.style.display = total > 1 ? "flex" : "none";
+
+        if (total > 1) {
+            estadoLightbox.imagens.forEach((src, i) => {
+                const thumbBtn = document.createElement("button");
+                thumbBtn.type = "button";
+                thumbBtn.className =
+                    i === estadoLightbox.indice
+                        ? "lightbox-thumb-btn ativo"
+                        : "lightbox-thumb-btn";
+                thumbBtn.setAttribute("aria-label", `Ver imagem ${i + 1}`);
+
+                const thumbImg = document.createElement("img");
+                thumbImg.src = src;
+                thumbImg.alt = "";
+                thumbBtn.appendChild(thumbImg);
+
+                thumbBtn.addEventListener("click", () => {
+                    estadoLightbox.indice = i;
+                    atualizarSlideLightbox();
+                });
+
+                thumbsContainer.appendChild(thumbBtn);
+            });
+        }
+    }
+}
+
+function navegarLightbox(direcao) {
+    const total = estadoLightbox.imagens.length;
+    if (total <= 1) return;
+    estadoLightbox.indice = (estadoLightbox.indice + direcao + total) % total;
+    atualizarSlideLightbox();
+}
+
+function abrirLightboxProjeto(imagens, titulo, indiceInicial = 0) {
+    const lista = Array.isArray(imagens) ? imagens : [imagens];
+    if (!lista.length) return;
+
+    estadoLightbox.imagens = lista;
+    estadoLightbox.titulo = titulo;
+    estadoLightbox.indice = indiceInicial;
+
+    let overlay = document.getElementById("projetoLightbox");
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "projetoLightbox";
+        overlay.className = "projeto-lightbox";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+
+        const content = document.createElement("div");
+        content.className = "projeto-lightbox-content";
+
+        const btnClose = document.createElement("button");
+        btnClose.type = "button";
+        btnClose.className = "projeto-lightbox-close";
+        btnClose.setAttribute("aria-label", "Fechar pré-visualização");
+        btnClose.textContent = "✕";
+
+        const stage = document.createElement("div");
+        stage.className = "projeto-lightbox-stage";
+
+        const btnPrev = document.createElement("button");
+        btnPrev.type = "button";
+        btnPrev.id = "projetoLightboxPrev";
+        btnPrev.className = "projeto-lightbox-nav nav-prev";
+        btnPrev.setAttribute("aria-label", "Imagem anterior");
+        btnPrev.textContent = "❮";
+
+        const img = document.createElement("img");
+        img.id = "projetoLightboxImg";
+
+        const btnNext = document.createElement("button");
+        btnNext.type = "button";
+        btnNext.id = "projetoLightboxNext";
+        btnNext.className = "projeto-lightbox-nav nav-next";
+        btnNext.setAttribute("aria-label", "Próxima imagem");
+        btnNext.textContent = "❯";
+
+        stage.appendChild(btnPrev);
+        stage.appendChild(img);
+        stage.appendChild(btnNext);
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "projeto-lightbox-meta";
+
+        const caption = document.createElement("p");
+        caption.id = "projetoLightboxCaption";
+        caption.className = "projeto-lightbox-caption";
+
+        const counter = document.createElement("span");
+        counter.id = "projetoLightboxCounter";
+        counter.className = "projeto-lightbox-counter";
+
+        metaRow.appendChild(caption);
+        metaRow.appendChild(counter);
+
+        const thumbs = document.createElement("div");
+        thumbs.id = "projetoLightboxThumbs";
+        thumbs.className = "projeto-lightbox-thumbs";
+
+        content.appendChild(btnClose);
+        content.appendChild(stage);
+        content.appendChild(metaRow);
+        content.appendChild(thumbs);
+        overlay.appendChild(content);
+        document.body.appendChild(overlay);
+
+        const fechar = () => overlay.classList.remove("aberto");
+        btnClose.addEventListener("click", fechar);
+        btnPrev.addEventListener("click", () => navegarLightbox(-1));
+        btnNext.addEventListener("click", () => navegarLightbox(1));
+
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) fechar();
+        });
+
+        let touchStartX = 0;
+        stage.addEventListener(
+            "touchstart",
+            (e) => {
+                touchStartX = e.changedTouches[0].clientX;
+            },
+            { passive: true }
+        );
+        stage.addEventListener(
+            "touchend",
+            (e) => {
+                const deltaX = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(deltaX) > 40) {
+                    navegarLightbox(deltaX < 0 ? 1 : -1);
+                }
+            },
+            { passive: true }
+        );
+
+        document.addEventListener("keydown", (e) => {
+            if (!overlay.classList.contains("aberto")) return;
+            if (e.key === "Escape") fechar();
+            else if (e.key === "ArrowLeft") navegarLightbox(-1);
+            else if (e.key === "ArrowRight") navegarLightbox(1);
+        });
+    }
+
+    atualizarSlideLightbox();
+    overlay.classList.add("aberto");
+}
+
 function criarCardProjeto(projeto) {
     let card = document.createElement("div");
     card.className = "missao-card";
@@ -699,7 +930,27 @@ function criarCardProjeto(projeto) {
         `;
     }
 
+    const listaImagens = Array.isArray(projeto.imagens) && projeto.imagens.length > 0
+        ? projeto.imagens
+        : projeto.imagem
+            ? [projeto.imagem]
+            : [];
+
+    const badgeGaleriaHtml =
+        listaImagens.length > 1
+            ? `<span class="missao-gallery-badge">📷 ${listaImagens.length} fotos</span>`
+            : "";
+
     card.innerHTML = `
+        <div class="missao-thumb-wrapper" data-placeholder="true">
+            <img class="missao-thumb-img" alt="Preview do projeto ${projeto.nome}" loading="lazy" />
+            ${badgeGaleriaHtml}
+            <div class="missao-thumb-placeholder">
+                <span class="placeholder-icon">🖼️</span>
+                <span class="placeholder-text">Preview em breve</span>
+            </div>
+        </div>
+
         <div class="missao-header">
             <h3>${projeto.nome}</h3>
             <div class="missao-badges">
@@ -709,12 +960,66 @@ function criarCardProjeto(projeto) {
         </div>
 
         <div class="missao-detalhes">
-            <p><strong>Tecnologias:</strong> ${projeto.tecnologias.join(", ")}</p>
-            <p><strong>Conhecimentos:</strong> ${projeto.conhecimentosAplicados.join(", ")}</p>
+            <div class="missao-tech-chips">
+                ${projeto.tecnologias
+                    .map((tech) => `<span class="missao-tech-chip">${tech}</span>`)
+                    .join("")}
+            </div>
+            <p><strong>Conhecimentos:</strong> ${projeto.conhecimentosAplicados.join(" · ")}</p>
             <p>${projeto.descricao}</p>
         </div>
         ${linksHtml}
     `;
+
+    const wrapper = card.querySelector(".missao-thumb-wrapper");
+    const imgEl = card.querySelector(".missao-thumb-img");
+
+    if (wrapper && imgEl && listaImagens.length > 0) {
+        const capaPrincipal = listaImagens[0];
+        const baseSemExt = capaPrincipal.replace(/\.[^.]+$/, "");
+        const candidatos = [
+            capaPrincipal,
+            `${baseSemExt}.jpg`,
+            `${baseSemExt}.jpeg`,
+            `${baseSemExt}.webp`,
+        ];
+        const tentativas = [...new Set(candidatos)];
+        let idxTentativa = 0;
+
+        imgEl.addEventListener("load", () => {
+            wrapper.removeAttribute("data-placeholder");
+            wrapper.classList.add("has-image");
+            wrapper.setAttribute("role", "button");
+            wrapper.setAttribute("tabindex", "0");
+            wrapper.title =
+                listaImagens.length > 1
+                    ? `Clique para ver a galeria (${listaImagens.length} fotos)`
+                    : "Clique para ampliar a imagem";
+
+            const imagensParaGaleria =
+                listaImagens.length > 1 ? listaImagens : [imgEl.src];
+
+            const abrir = () => abrirLightboxProjeto(imagensParaGaleria, projeto.nome, 0);
+            wrapper.addEventListener("click", abrir);
+            wrapper.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    abrir();
+                }
+            });
+        });
+
+        imgEl.addEventListener("error", () => {
+            idxTentativa += 1;
+            if (idxTentativa < tentativas.length) {
+                imgEl.src = tentativas[idxTentativa];
+            } else {
+                imgEl.style.display = "none";
+            }
+        });
+
+        imgEl.src = tentativas[0];
+    }
 
     return card;
 }
@@ -777,10 +1082,40 @@ function popularFiltros() {
     rankSelect.addEventListener("change", atualizarProjetosFiltrados);
 }
 
+function configurarNavbarAtiva() {
+    const links = document.querySelectorAll(".navbar-links .nav-link");
+    if (!links.length) return;
+
+    const secoes = Array.from(links)
+        .map((link) => {
+            const id = link.getAttribute("href")?.replace("#", "");
+            return { link, el: id ? document.getElementById(id) : null };
+        })
+        .filter((item) => item.el);
+
+    const atualizarAtivo = () => {
+        const scrollPos = window.scrollY + 140;
+        let ativoAtual = secoes[0];
+
+        secoes.forEach((item) => {
+            if (item.el.offsetTop <= scrollPos) {
+                ativoAtual = item;
+            }
+        });
+
+        links.forEach((l) => l.classList.remove("active"));
+        if (ativoAtual) ativoAtual.link.classList.add("active");
+    };
+
+    window.addEventListener("scroll", atualizarAtivo, { passive: true });
+    atualizarAtivo();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     carregarInformacoes();
     mostrarSkills(minhasSkills);
     configurarFiltroSkills();
+    configurarNavbarAtiva();
     popularFiltros();
     atualizarProjetosFiltrados();
     atualizarPontuacaoNinja();
@@ -844,8 +1179,10 @@ function atualizarPontuacaoNinja() {
         textoProgresso = `${pontos}/4 pontos para Chuunin`;
     } else if (pontos < 10) {
         textoProgresso = `${pontos}/10 pontos para Jounin`;
+    } else if (pontos < 12) {
+        textoProgresso = `${pontos}/12 pontos para Hokage`;
     } else {
-        textoProgresso = `Parabéns! Você alcançou o nível máximo! 🎉`;
+        textoProgresso = `Parabéns! Você alcançou o nível máximo (Hokage)! 🎉`;
     }
 
     document.getElementById("textoProgresso").textContent = textoProgresso;
@@ -957,16 +1294,26 @@ async function carregarNinja() {
 }
 
 function exibirPersonagem(dados) {
-    let imagem =
-        dados.images && dados.images.length > 0 ? dados.images[0] : "img/favicon.svg";
-    let clan = dados.personal?.clan ? dados.personal.clan : "Desconhecido";
-    let vila = dados.personal?.affiliation ? dados.personal.affiliation : "Desconhecida";
-    let rank = dados.rank?.ninjaRank
-        ? typeof dados.rank.ninjaRank === "object"
-            ? Object.values(dados.rank.ninjaRank)[0]
-            : dados.rank.ninjaRank
+    const rawImg =
+        dados.images && dados.images.length > 0 ? String(dados.images[0]) : "";
+    const imagem = /^https?:\/\//i.test(rawImg) ? rawImg : "img/favicon.svg";
+    const nome = dados.name ? String(dados.name) : "Ninja Desconhecido";
+    const clan = dados.personal?.clan
+        ? Array.isArray(dados.personal.clan)
+            ? dados.personal.clan.join(", ")
+            : String(dados.personal.clan)
         : "Desconhecido";
-    let jutsus =
+    const vila = dados.personal?.affiliation
+        ? Array.isArray(dados.personal.affiliation)
+            ? dados.personal.affiliation.slice(0, 2).join(", ")
+            : String(dados.personal.affiliation)
+        : "Desconhecida";
+    const rank = dados.rank?.ninjaRank
+        ? typeof dados.rank.ninjaRank === "object"
+            ? String(Object.values(dados.rank.ninjaRank)[0])
+            : String(dados.rank.ninjaRank)
+        : "Desconhecido";
+    const jutsus =
         dados.jutsu && dados.jutsu.length > 0
             ? dados.jutsu.slice(0, 3).join(", ")
             : "Não informado";
@@ -974,18 +1321,44 @@ function exibirPersonagem(dados) {
     const container = document.getElementById("ninja");
     if (!container) return;
 
-    container.innerHTML = `
-        <div class="cardNaruto">
-            <img src="${imagem}" alt="${dados.name}" onerror="this.onerror=null;this.src='img/favicon.svg';">
-            <div class="infoNaruto">
-                <h2>${dados.name}</h2>
-                <p><strong>Clã:</strong> ${clan}</p>
-                <p><strong>Vila:</strong> ${vila}</p>
-                <p><strong>Rank:</strong> ${rank}</p>
-                <p><strong>Jutsus:</strong> ${jutsus}</p>
-            </div>
-        </div>
-    `;
+    container.textContent = "";
+
+    const card = document.createElement("div");
+    card.className = "cardNaruto";
+
+    const imgEl = document.createElement("img");
+    imgEl.src = imagem;
+    imgEl.alt = nome;
+    imgEl.addEventListener("error", () => {
+        imgEl.src = "img/favicon.svg";
+    });
+
+    const info = document.createElement("div");
+    info.className = "infoNaruto";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = nome;
+    info.appendChild(h2);
+
+    const campos = [
+        ["Clã:", clan],
+        ["Vila:", vila],
+        ["Rank:", rank],
+        ["Jutsus:", jutsus],
+    ];
+
+    campos.forEach(([rotulo, valor]) => {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = `${rotulo} `;
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(valor));
+        info.appendChild(p);
+    });
+
+    card.appendChild(imgEl);
+    card.appendChild(info);
+    container.appendChild(card);
 }
 
 const btnNinja = document.getElementById("btnNinja");
