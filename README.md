@@ -1,62 +1,83 @@
-# 🍥 Portfólio Ninja – Hudson Coelho
+# Hudson Coelho — Desenvolvedor em Formação (Python e SQL)
 
-**Desenvolvedor Fullstack com um toque de Chakra**
+Portfólio pessoal desenvolvido em HTML, CSS e JavaScript, com temática inspirada no universo de Naruto para apresentar habilidades técnicas, projetos desenvolvidos e recursos interativos de front-end.
 
-Olá! 👋 Bem-vindo ao meu portfólio pessoal. Este projeto é uma vitrine interativa e temática do universo de Naruto, onde cada seção representa uma habilidade ou uma missão concluída no mundo do desenvolvimento web.
+Aplicação publicada em: [hudsoncoelho.vercel.app](https://hudsoncoelho.vercel.app)
 
-✨ **Experimente o projeto ao vivo:** [hudsoncoelho.vercel.app](https://hudsoncoelho.vercel.app)
+![Visual do card principal do portfólio](Portfolio/img/perfil.jpg)
 
-![Foto de perfil do Portfólio](Portfolio/img/perfil.jpg)
-*(Exemplo de visual do card principal do portfólio)*
+## Sobre
 
-## 📖 Sobre o Projeto
+Sou estudante de Análise e Desenvolvimento de Sistemas (ADS), com foco em Python e SQL, em busca da minha primeira oportunidade como desenvolvedor júnior ou em suporte técnico, em Divinópolis-MG ou em regime remoto. Construí este portfólio para reunir meus projetos práticos de desenvolvimento web, desktop e integração com banco de dados e APIs.
 
-Este site é mais do que um currículo comum. Ele foi desenvolvido para ser uma experiência imersiva, mostrando minhas habilidades de front-end e back-end de uma forma criativa e única.
+Principais funcionalidades implementadas na página:
 
-### 💡 Funcionalidades que você vai encontrar:
+- Barra de navegação fixa com rolagem suave entre seções.
+- Cartão de perfil (Databook) com dados gerais, links sociais e gráfico pentagonal de habilidades em SVG.
+- Seção de habilidades filtráveis por categoria (elementos de chakra).
+- Sistema de pontuação e progressão baseado nos projetos concluídos.
+- Catálogo de projetos com filtros por status e nível, além de galeria de imagens ampliável.
+- Quiz interativo em 3 etapas com barra de progresso para identificação de perfil técnico.
+- Área interativa com cronômetro de foco, ações de DOM e atalho de contato.
+- Integração com a API REST `dattebayo-api` (com cache local) para consulta aleatória de personagens.
+- Efeito visual de olhos Sharingan que acompanham o cursor, com botão para ativar ou desativar.
+- Controle de reprodução de áudio de fundo e layout responsivo para desktop, tablet e celular.
 
-- 🧭 **Navbar Ninja Fixa:** Menu superior com efeito *glassmorphism* e rolagem suave para navegar rapidamente entre as seções.
-- 📜 **Databook Card:** Um cartão de informações ninja com meus dados profissionais, links sociais e um gráfico pentagonal de habilidades em SVG.
-- 🗡️ **Arsenal de Jutsus Interativo:** Tecnologias organizadas e filtráveis por elementos de chakra (Raio, Fogo, Vento, Terra e Água).
-- 🏆 **Pontuação Ninja:** Sistema de progressão de patente (de *Genin* até *Hokage*) baseado nas missões concluídas.
-- ⚙️ **Missões Ninja (Projetos Reais):** Filtro de projetos por status e rank (incluindo **MiauCare IA** em Rank S e **Estilo Único ERP/PDV**), com links diretos para Deploy e GitHub.
-- 🤔 **Exame de Afinidade de Clã (Quiz em 3 Etapas):** Quiz interativo com barra de progresso que avalia seu estilo de desenvolvimento e revela seu Clã Ninja e Jutsu Assinatura.
-- ⏱️ **Centro de Treinamento & Contato Shinobi:** Cronômetro de foco em Modo Sábio, comandos de chakra, dicas de código limpo e envio rápido de mensagem para o WhatsApp.
-- 🍥 **Invocação de Ninjas (*Kuchiyose no Jutsu*):** Integração com a `dattebayo-api` (com cache inteligente e animação de selo/fumaça) que invoca personagens lendários de Naruto.
-- 👁️ **Sharingan Interativo (com botão ON/OFF):** Olhos Sharingan fixos que seguem o movimento do mouse com alta performance, podendo ser alternados a qualquer momento.
-- 🎵 **Modo Imersivo:** Controle flutuante para tocar ou pausar a música tema de fundo.
-- 📱 **Design Responsivo:** Totalmente adaptado para desktops, tablets e smartphones.
+## Tecnologias e habilidades
 
-## 🛠️ Tecnologias Utilizadas
+**Utilizadas neste portfólio:**
+- Front-end: HTML5, CSS3 (Flexbox, Grid e animações) e JavaScript (Vanilla)
+- Integrações: REST API (`dattebayo-api`)
+- Versionamento e hospedagem: Git, GitHub e Vercel
 
-Este projeto foi construído com um arsenal de ferramentas modernas e fundamentais para o desenvolvimento web:
+**Aplicadas nos projetos apresentados:**
+- Linguagens e frameworks: Python, Flask, JavaScript, Node.js e Express
+- Banco de dados: SQL (SQLite e MySQL)
+- Outros recursos: Docker, controle de versão com Git e integração com APIs de IA
 
-- **Front-end:** HTML5, CSS3 (Flexbox, Grid, Animações), JavaScript (Vanilla)
-- **APIs e Integrações:** REST API (Dattebayo API)
-- **Versionamento e Deploy:** Git, GitHub e Vercel
+## Projetos
 
-## 🚀 Como Executar o Projeto Localmente
+- **MiauCare IA**: Sistema de saúde e nutrição felina em Python e Flask com chatbot veterinário que utiliza a API do Google Gemini junto com RAG local (SQLite FTS5/BM25), além de prontuário digital, cartão de vacinas e gestão de exames em PDF.
+  - Deploy: [miaucareia.onrender.com](https://miaucareia.onrender.com)
+  - Repositório: [github.com/HudsonCoelho/MiauCareIA](https://github.com/HudsonCoelho/MiauCareIA)
 
-Quer ver o código rodando na sua máquina? É bem simples:
+- **Estilo Único ERP / PDV (Operação Loja Digital)**: Sistema de gestão comercial e frente de caixa (PDV) em Python, Flask, Waitress e SQLite, com operação offline em rede local, estoque por grade, múltiplos meios de pagamento, relatórios de curva ABC e backup automático.
+  - Repositório: [github.com/HudsonCoelho/loja_digital](https://github.com/HudsonCoelho/loja_digital)
+
+- **Missão de Estoque**: Sistema web de controle de estoque desenvolvido com HTML, CSS, JavaScript, Node.js, Express e MySQL para gerenciamento de entradas, saídas e registros.
+  - Repositório: [github.com/HudsonCoelho/estoque-web](https://github.com/HudsonCoelho/estoque-web)
+
+- **Patrulha de Estacionamento**: Aplicação desktop em Python, Tkinter e SQLite voltada para o controle de vagas e fluxo de veículos.
+
+- **Operação FarmaFácil**: Portal farmacêutico estático em HTML, CSS e JavaScript com 9 páginas integradas (cadastro, login, estoque, telemedicina e acompanhamento de pedidos).
+  - Repositório: [github.com/HudsonCoelho/Farma-Facil](https://github.com/HudsonCoelho/Farma-Facil)
+
+## Como executar localmente
 
 1. Clone o repositório:
+
 ```bash
 git clone https://github.com/HudsonCoelho/portfolio.git
 ```
 
 2. Acesse a pasta do projeto:
+
 ```bash
 cd portfolio/Portfolio
 ```
 
-3. Abra o arquivo `index.html` no seu navegador (ou use a extensão **Live Server** do VS Code).
+3. Abra o arquivo `index.html` diretamente no navegador ou execute com a extensão **Live Server** no VS Code.
 
-## 🌐 Deploy
+## Deploy
 
-O deploy deste projeto foi feito na plataforma Vercel, que oferece uma integração simples e contínua com o GitHub.
+O deploy contínuo está configurado na plataforma Vercel, integrado ao repositório no GitHub.
 
-- **Link para a aplicação em produção:** https://hudsoncoelho.vercel.app
+- Link em produção: [https://hudsoncoelho.vercel.app](https://hudsoncoelho.vercel.app)
 
-## 📄 Licença
+## Contato
 
-Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
+- GitHub: [github.com/HudsonCoelho](https://github.com/HudsonCoelho)
+
+## Licença
+
+Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.

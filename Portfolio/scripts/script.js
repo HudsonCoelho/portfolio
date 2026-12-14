@@ -34,7 +34,6 @@ let minhasSkills = [
     { emoji: "🐍", label: "Python", chakra: "jutsu-fuuton" },
     { emoji: "🌐", label: "Desenvolvimento Web/Fullstack", chakra: "jutsu-suiton" },
     { emoji: "⚡", label: "JavaScript", chakra: "jutsu-raito" },
-    { emoji: "⚛️", label: "React", chakra: "jutsu-katon" },
     { emoji: "🟢", label: "Node.js", chakra: "jutsu-fuuton" },
     { emoji: "💾", label: "Banco de Dados", chakra: "jutsu-doton" },
     { emoji: "🌿", label: "Git", chakra: "jutsu-doton" },
