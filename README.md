@@ -4,7 +4,7 @@
 
 Olá! 👋 Bem-vindo ao meu portfólio pessoal. Este projeto é uma vitrine interativa e temática do universo de Naruto, onde cada seção representa uma habilidade ou uma missão concluída no mundo do desenvolvimento web.
 
-✨ **Experimente o projeto ao vivo:** [portfolio-pi-flax-69.vercel.app](https://portfolio-pi-flax-69.vercel.app)
+✨ **Experimente o projeto ao vivo:** [hudsoncoelho.vercel.app](https://hudsoncoelho.vercel.app)
 
 ![Foto de perfil do Portfólio](Portfolio/img/perfil.jpg)
 *(Exemplo de visual do card principal do portfólio)*
@@ -55,7 +55,7 @@ cd portfolio/Portfolio
 
 O deploy deste projeto foi feito na plataforma Vercel, que oferece uma integração simples e contínua com o GitHub.
 
-- **Link para a aplicação em produção:** https://portfolio-pi-flax-69.vercel.app
+- **Link para a aplicação em produção:** https://hudsoncoelho.vercel.app
 
 ## 📄 Licença
 
